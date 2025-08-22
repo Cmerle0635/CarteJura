@@ -1,4 +1,76 @@
-<p></p>
-<div class="header-container">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=home" />
+
+<style>
+  .material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+</style>
+
+<!-- Version image -->
+<ng-container *ngIf="boolhead">
+  <div class="header-container">
     <img src="assets/images/logo_sanscontour.png" alt="Logo" id="image" class="desktop">
-</div>
+  </div>
+  <hr id="hr_image">
+  <table id="menu_image">
+    <tr>
+      <td style="width: 33%">
+        <span class="material-symbols-outlined">home</span>
+      </td>
+      <td style="width: 34%">
+        <button matButton [matMenuTriggerFor]="menu2" class="button-top">
+          {{ texteArticle }}
+        </button>
+        <mat-menu #menu2="matMenu">
+          <button mat-menu-item>Article 1</button>
+          <button mat-menu-item>Article 2</button>
+        </mat-menu>
+      </td>
+      <td style="width: 33%">...</td>
+    </tr>
+  </table>
+</ng-container>
+
+<!-- Version standard -->
+<ng-container *ngIf="!boolhead">
+  <table class="tableau">
+    <tr>
+      <td style="width: 30%;"><p class="texte"></p></td>
+      <td style="width: 3ch; background-color: rgb(50,50,50);">
+        <p class="texte">
+          <img class="logo" alt="Petit Logo" src="assets/images/text_newban.png" />
+        </p>
+      </td>
+      <td style="width: 1%; background-color: rgb(50,50,50);">
+        <div class="cell-vl"><div class="vl"></div></div>
+      </td>
+      <td style="width: 12%; background-color: rgb(50,50,50);">
+        <p class="texte">
+          <span class="material-symbols-outlined">home</span>
+        </p>
+      </td>
+      <td style="width: 12%; background-color: rgb(50,50,50);">
+        <p class="texte">
+          <button matButton [matMenuTriggerFor]="menu1" class="button-other">
+            {{ texteArticle }}
+          </button>
+          <mat-menu #menu1="matMenu">
+            <button mat-menu-item>Article 1</button>
+            <button mat-menu-item>Article 2</button>
+          </mat-menu>
+        </p>
+      </td>
+      <td style="width: 12%; background-color: rgb(50,50,50);">
+        <p class="texte">...</p>
+      </td>
+      <td style="width: 30%;"><p class="texte"></p></td>
+    </tr>
+  </table>
+</ng-container>
+
+<!-- Élément vide de fin, s'il est nécessaire à la structure -->
+<div id="blank"></div>
