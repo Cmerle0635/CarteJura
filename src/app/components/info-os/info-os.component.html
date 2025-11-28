@@ -1,0 +1,25 @@
+<form class="example-form">
+    <mat-form-field class="example-full-width">
+      <mat-label>Villes - Pays</mat-label>
+      <input type="text"
+             placeholder="Villes disponibles - Pays"
+             aria-label="Villes disponibles - Pays"
+             matInput
+             [formControl]="myControl"
+             [matAutocomplete]="auto">
+      <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)='getVilleSelected($event.option.value)'>
+        @for (option of filteredOptions | async; track option) {
+          <mat-option [value]="option">{{option}}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+</form>
+
+  <ng-container *ngIf="chartReady$ | async as chartReady">
+    <div *ngIf="chartReady.get('boolean')">
+      <div>{{chartReady.get('ville')}} - {{chartReady.get('pays')}}</div>
+      <div>Population : {{chartReady.get('pop')}}</div>
+      <app-chart></app-chart>
+    </div>
+  </ng-container>
+  

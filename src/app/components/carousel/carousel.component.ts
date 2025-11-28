@@ -31,7 +31,7 @@ export class CarouselComponent {
 
   openDialogImage(evt: any) {
     if (!/Mobi|Android|iPhone|iPad|iPod/.test(navigator.userAgent)){
-      this.dialogImage.open(DialogImageComponent, {
+      let information = this.dialogImage.open(DialogImageComponent, {
         panelClass: 'custom-dialog',
         maxHeight: '100vh',
         maxWidth: '100vw',

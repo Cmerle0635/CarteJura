@@ -4,7 +4,7 @@ import { DialogMapComponent } from '../dialog-map/dialog-map.component';
 import { DialogImageComponent } from '..//dialog-image/dialog-image.component';
 import { SetLayerService } from '../../services/set-layer.service';
 import { CarouselComponent } from '../carousel/carousel.component';
-import { ChartComponent } from '..//chart/chart.component'
+import { ChartComponent } from '../chart/chart.component'
 import { GetInfoService } from '../../services/get-info.service';
 import { RoutesInfoInterface } from '../../interfaces/routes';
 import { isPlatformBrowser, NgIf } from '@angular/common';
@@ -12,10 +12,12 @@ import { HeaderComponent } from '..//header/header.component';
 import { TableComponent } from '..//table/table.component';
 import { firstValueFrom } from 'rxjs';
 import {CommonModule} from '@angular/common';
+import { ImagePartComponent } from '../image-part/image-part.component';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-carte-jura',
-  imports: [ CarouselComponent, ChartComponent, NgIf, HeaderComponent, TableComponent, CommonModule ],
+  imports: [ ImagePartComponent, CarouselComponent, ChartComponent, NgIf, HeaderComponent, TableComponent, CommonModule ],
   templateUrl: './carte-jura.component.html',
   styleUrl: './carte-jura.component.css',
   standalone: true
@@ -23,12 +25,12 @@ import {CommonModule} from '@angular/common';
 export class CarteJuraComponent  implements OnInit, AfterViewInit {
 
   constructor(
+    private dialogImage: MatDialog,
     private dialogMap: MatDialog, 
-    private dialogImage: MatDialog, 
     private LayerService: SetLayerService, 
     private GIService: GetInfoService,
     @Inject(PLATFORM_ID) private platformId: Object,
-    private cdRef: ChangeDetectorRef
+    private cdRef: ChangeDetectorRef,
   ){
   }
 
@@ -37,7 +39,8 @@ export class CarteJuraComponent  implements OnInit, AfterViewInit {
   mobile: boolean = true;
   RoutesInfo: RoutesInfoInterface = {} as RoutesInfoInterface;
   onTheTop: boolean = true;
-  lPage: boolean = false
+  lPage: boolean = false;
+  urlPage: string = 'carte-jura';
 
   @ViewChild('element1') element1!: ElementRef;
   @ViewChild('element2') element2!: ElementRef;
@@ -98,7 +101,7 @@ export class CarteJuraComponent  implements OnInit, AfterViewInit {
       height: '95vh',
       maxHeight: '100vh',
       maxWidth: '100vw',
-      data: { id_map: this.MaxID}
+      data: { id_map: this.MaxID, urlPage: this.urlPage}
     });
   }
 
@@ -113,8 +116,6 @@ export class CarteJuraComponent  implements OnInit, AfterViewInit {
     }
   }
 
-  title = 'GeoByCM';
-
   detectDeviceAndApplyClass() {
     if (/Mobi|Android|iPhone|iPad|iPod/.test(navigator.userAgent)){
       this.mobile = false;
@@ -128,7 +129,6 @@ export class CarteJuraComponent  implements OnInit, AfterViewInit {
       let button = document.getElementById("BtnCarte")
       if (button){
         button.setAttribute("class", "btn_mobile");
-        console.log(button);
       }
     }
   }
@@ -153,7 +153,6 @@ export class CarteJuraComponent  implements OnInit, AfterViewInit {
 
     if (isPlatformBrowser(this.platformId)) {
   
-      // S'assurer que setLayerJSON() retourne une Promise (sinon ajoute async/await dans le service)
       try {
         await this.LayerService.setLayerJSON();
         this.RoutesInfo = await this.GIService.getRouteData();

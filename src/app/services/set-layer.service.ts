@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import Stroke from 'ol/style/Stroke';
 import Fill from 'ol/style/Fill.js';
 import Text from 'ol/style/Text.js';
@@ -14,6 +13,7 @@ import { InfoLayer } from '../interfaces/info-layer';
 import Map from 'ol/Map';
 import { SetLegendService } from './set-legend.service';
 import { SafeAssetService } from './safe-asset.service';
+import { fromLonLat, toLonLat } from 'ol/proj';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +24,7 @@ export class SetLayerService {
   private map!: Map;
   private jsonString!: string;
 
-  constructor(private http: HttpClient, private LegendService: SetLegendService, private AssetService: SafeAssetService) { }
+  constructor(private LegendService: SetLegendService, private AssetService: SafeAssetService) { }
 
   public async setLayerJSON(): Promise<void>{
     const observable = this.AssetService.loadJSON<string>(this.jsonUrl);
@@ -37,6 +37,10 @@ export class SetLayerService {
 
   public setMap(InMap: Map){
     this.map = InMap;
+  }
+
+  public getMap(): Map{
+    return this.map;
   }
 
   public changeLayers(index: string){
@@ -132,6 +136,7 @@ export class SetLayerService {
   }
 
   private CreateAndStylePoints(JSONLayer: any): VectorLayer{
+
 
     const vectorSource = new VectorSource({
       format: new GeoJSON,
@@ -334,6 +339,35 @@ export class SetLayerService {
     }
 
     return LayerList;
+  }
+
+  public setZoom(Coor: number[], decalX: number, decalY: number){
+
+      const targetCoord = fromLonLat(Coor);
+
+      let map = this.map;
+      const view = map.getView();
+
+      view.setZoom(5);
+      map.updateSize();
+
+      // Taille du décalage en pixels (ex: 40% vers la droite)
+
+      map.once('rendercomplete', () => {
+        const size = map.getSize();
+        let res = view.getResolution();
+
+        if (size && res) {
+          const offsetX = size[1] * decalX; // 20% vers la droite
+          const offsetY = size[0] * decalY; // 10% vers le bas  
+
+          let newCenter = [Number(Coor[0]) + Number(res * offsetX), Number(Coor[1]) + Number(res * offsetY)];
+
+          // Centrer la carte sur la nouvelle coordonnée
+          view.setCenter(newCenter);  
+        }
+      });
+
   }
 
 }

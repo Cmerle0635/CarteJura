@@ -1,4 +1,4 @@
-<app-header [boolhead]="onTheTop" [landingPage]="lPage"></app-header>
+<app-header [boolhead]="onTheTop" [landingPage]="lPage" [urlPage]="urlPage"></app-header>
 
 <div class="body_landing">
   <table style="width: 100%;">
@@ -34,36 +34,26 @@
     <tbody>
       <tr>
         <td style="width: 60%; padding: 10px; height: 400px">
-          <div class="container">
-            <img src="https://live.staticflickr.com/454/32000466395_50f76cdae9_b.jpg" alt="Nature" id="img_last">
+          <div class="container" (click)="GoTOThisPage(MainArticle)">
+            <img src={{MainArticle.imageurl}} alt="Nature" id="img_last">
             <div class="last-block">
-              <p>La guerre des points d'eau dans le Jura !!!</p>
+              <p>{{MainArticle.title}}</p>
               <p>Etude locale (EPCI) - Données Shapefile / CSV</p>
-              <p>Publié le 15-06-2025</p>
+              <p>Publié le {{MainArticle.date}}</p>
             </div>
           </div>
         </td>
         <td>
           <table style="width: 100%; padding-left:25px">
-            <tbody>
-              <tr style="height: 150px;" class="other_article">
+            <tbody *ngFor="let Article of OtherArticle">
+              <tr style="height: 150px;" class="other_article" (click)="GoTOThisPage(Article)">
                 <td style="width: 60%">
-                  <img src="https://live.staticflickr.com/454/32000466395_50f76cdae9_b.jpg" alt="Nature" class="img_mini">
+                  <img src={{Article.imageurl}} alt="Nature" class="img_mini">
                 </td>
                 <td class="description">
-                  <p>La guerre des points d'eau dans le Jura !!!</p>
+                  <p>{{Article.title}}</p>
                   <p>Local - SHP / CSV</p>
-                  <p>15-06-2025</p>
-                </td>
-              </tr>
-              <tr style="height: 150px;" class="other_article">
-                <td style="width: 60%">
-                  <img src="https://live.staticflickr.com/454/32000466395_50f76cdae9_b.jpg" alt="Nature" class="img_mini">
-                </td>
-                <td class="description">
-                  <p>La guerre des points d'eau dans le Jura !!!</p>
-                  <p>Local - SHP / CSV</p>
-                  <p>15-06-2025</p>
+                  <p>Publié le {{Article.date}}</p>
                 </td>
               </tr>
               <tr>

@@ -1,16 +1,8 @@
-<app-header [boolhead]="onTheTop" [landingPage]="lPage" class="ng_header"></app-header>
+<app-header [boolhead]="onTheTop" [landingPage]="lPage" [urlPage]="urlPage" class="ng_header"></app-header>
 
 <div class="main">
     <div id="info">Cartographie</div>
-    <div id="title" class="desktop">Ca a changé ici en 20 ans ?</div>
-    <div id="info">Par Clément MERLE / Le DD-MM-YYYY</div>
-    <div id="summary" class="desktop">Ce second article présente l’occupation des sols, autour des grandes villes / capitales de ce Monde.</div>
-    <div id="container" class="desktop">
-        <img src="https://images.unsplash.com/photo-1593099623478-40e6cd012a16?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Nature" class="banniere">
-        <div class="text-block">
-            <p class="attribution">"<a rel="noopener noreferrer" href="https://unsplash.com/fr/photos/peinture-abstraite-noire-et-marron-7eiNpAP3rTo">Bangkok, Thailand</a>" by <a rel="noopener noreferrer" href="https://unsplash.com/fr/@markcjn">Mark Chan</a>.</p>
-        </div>
-    </div>
+    <app-image-part [urlPage]="urlPage"></app-image-part>
     <div id="content" class="desktop">
     <p class="subtitle">Introduction</p>
     <p>A l’université, j’avais pu travailler sur l’évolution de la ville d’Astana dans le temps et son impact qu’elle avait eu sur le paysage qu’elle 
@@ -41,7 +33,11 @@
             auront tendance à être peuplé.</li>
     </ul>
     <p>Pour cela, j’ai classé les pays en 8 rangs dans les deux catégories, afin de leur noter une « note » de population et de superficie. Ces rangs sont ceux-là :</p>
-    <p><b>TABLEAU A METTRE ICI !!!!</b></p>
+    <p>
+        @if (NoteData.length > 0 && TiersData.length > 0 && NotePaysData.length > 0){
+            <app-new-table [DataForTable]="TiersData" [FieldsForTable]="TiersFields" [Filter]="false" [DataFields]="TiersFieldDict"></app-new-table>
+        }
+    </p>
     <p>Ainsi, par exemple, si on suit ce classement, la France arrive dans les rangs 3 des deux catégories.</p>
     <p>Une fois que l’on a les rangs de chaque pays, on prend leur moyenne (en l’arrondissant au minimum, afin d’avoir le plus de villes possibles), 
         ainsi autre exemple, la Mongolie qui est un pays très grand (Avec un peu plus de 1,5 Millions de KM²) avec un Rang 2 en termes de Superficie, 
@@ -49,7 +45,11 @@
     <p>Bien entendu, l’autre technique aurait été de faire un classement avec le plus gros Pays (ou le plus peuplé) a 1 et le moins a la note de 199. 
         Si on reprend la Mongolie, elle aurait reçu la « note » de 72 (13 en Superficie / 132 en Population).</p>
     <p>Une fois que l’on a ces tiers, on décide pour chaque tier, elles ont le droit à combien de villes</p>
-    <p><b>TABLEAU A METTRE ICI !!!!</b></p>
+    <p>
+        @if (TiersData.length > 0 && NoteData.length > 0 && NotePaysData.length > 0){
+            <app-new-table [DataForTable]="NoteData" [FieldsForTable]="NoteFields" [Filter]="false" [DataFields]="NoteFieldsDict"></app-new-table>
+        }
+    </p>
     <p>Quelques stats sur les pays :</p>
     <p>Les pays se retrouvant avec le <b>plus d’habitants par nombre de villes sélectionnés :</b></p>
     <ul>
@@ -78,7 +78,11 @@
         <li>Nauru (21 / Ville)</li>
     </ul>
     <p>La moyenne est à : <b>76 700 / Ville</b></p>
-    <p><b>TABLEAU A METTRE ICI !!!!</b></p>
+    <p>
+        @if (TiersData.length > 0 && NoteData.length > 0 && NotePaysData.length > 0){
+            <app-new-table [DataForTable]="NotePaysData" [FieldsForTable]="NotePaysFields" [Filter]="true" [DataFields]="NotePaysFieldsDict"></app-new-table>
+        }
+    </p>
     <p style="font-size:10px">Note : Pour les cas particuliers de Singapour / Bahreïn, je leur ai automatiquement assigné le Rang 8.</p>
     <p>Maintenant, on peut se poser d’autres questions : <b>Quelles villes prend-on ? Et comment fait-on pour collecter les données de nos MODIS ?</b></p>
     <p>Si j’ai regroupé ces deux questions, c’est entièrement voulu de ma part, du fait que c’est lié au fait que je vais exposer dans la partie ci-dessous :</p>
@@ -119,4 +123,25 @@
     </ul>
     <p>La moyenne des villes est de : <b>1 330 000 habitants</b></p>
     <p class="subtitle">La Méthodo</p>
+    <p>...</p>
+    <button mat-raised-button color="primary" (click)="openDialogMap()">Voir la Carte</button>
+
+    @if (options.length > 0){
+        <form class="example-form">
+            <mat-form-field class="example-full-width">
+              <mat-label>Continent/Pays - Zone</mat-label>
+              <input type="text"
+                     placeholder="Continent/Pays - Zone"
+                     aria-label="Continent/Pays - Zone"
+                     matInput
+                     [formControl]="myControl"
+                     [matAutocomplete]="auto">
+              <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+                @for (option of filteredOptions | async; track option) {
+                  <mat-option [value]="option">{{option}}</mat-option>
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+        </form>
+    }
 </div>

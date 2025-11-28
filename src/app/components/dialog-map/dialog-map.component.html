@@ -1,5 +1,10 @@
-<mat-dialog-content>
+<mat-dialog-content class="mdc">
   <app-map class="map"></app-map>
-  <div class="legend_info" id="legend"><app-panel-info [info]="info"></app-panel-info></div>
+  <ng-container *ngIf="urlPage == 'carte-jura'">
+    <div class="legend_info" id="legend"><app-panel-info [info]="info"></app-panel-info></div>
+  </ng-container>
+  <ng-container *ngIf="urlPage == 'carte-os'">
+    <div class="legend_info_os"><app-info-os></app-info-os></div>
+  </ng-container>
   <img src="assets/images/logo_fermer.png" alt="Logo Fermer" class="fermer" id="fermer_logo" title="Fermer la fenêtre" (click)="closeDialog($event)">
 </mat-dialog-content>

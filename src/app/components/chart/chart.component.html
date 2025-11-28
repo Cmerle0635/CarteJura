@@ -1,9 +1,16 @@
-<div class="chart-container">
-  <apx-chart class="chart"
-    [series]="chartOptions.series"
-    [chart]="chartOptions.chart"
-    [labels]="chartOptions.labels"
-    [title]="chartOptions.title"
-    [legend]="chartOptions.legend">
-  </apx-chart>
-</div>
+<ng-container *ngIf="chartOptions$ | async as chartOptions">
+  <apx-chart 
+    *ngIf="chartOptions.chart!" 
+    [series]="chartOptions.series!"
+    [chart]="chartOptions.chart!"
+    [dataLabels]="chartOptions.dataLabels!"
+    [labels]="chartOptions.labels!"
+    [title]="chartOptions.title!"
+    [xaxis]="chartOptions.xaxis!"
+    [fill]="chartOptions.fill!"
+    [yaxis]="chartOptions.yaxis!"
+    [stroke]="chartOptions.stroke!"
+    [legend]="chartOptions.legend!"
+    [tooltip]="chartOptions.tooltip!"
+    ></apx-chart>
+</ng-container>

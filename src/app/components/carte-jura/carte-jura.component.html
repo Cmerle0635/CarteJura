@@ -1,5 +1,5 @@
 
-<app-header [boolhead]="onTheTop" [landingPage]="lPage" class="ng_header"></app-header>
+<app-header [boolhead]="onTheTop" [landingPage]="lPage" [urlPage]="urlPage" class="ng_header"></app-header>
 
 <div class="main">
     <button id="BtnCarte" mat-raised-button color="primary" (click)="openDialogMap()" class="btn_desktop">
@@ -7,15 +7,7 @@
     </button>
     <div #element1 id="1"></div>
     <div id="info">Cartographie</div>
-    <div id="title" class="desktop">La guerre des points d'eau dans le Jura !!!</div>
-    <div id="info">Par Clément MERLE / Le 15-06-2025</div>
-    <div id="summary" class="desktop">Ce premier article présente une petite étude que j'ai faite sur la répartition des différents points d'eau sur l'EPCI de la Station des Rousses dans le Jura (39).</div>
-    <div id="container" class="desktop">
-        <img src="https://live.staticflickr.com/454/32000466395_50f76cdae9_b.jpg" alt="Nature" class="banniere">
-        <div class="text-block">
-            <p class="attribution">"<a rel="noopener noreferrer" href="https://www.flickr.com/photos/63127193@N06/32000466395">Creux du Croue - Jura (30.12.16) 46</a>" by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/63127193@N06">rouilleralain</a> is licensed under <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/?ref=openverse">CC BY-SA 2.0 <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" style="height: 1em; margin-right: 0.125em; display: inline;" /><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" style="height: 1em; margin-right: 0.125em; display: inline;" /><img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" style="height: 1em; margin-right: 0.125em; display: inline;" /></a>.</p>
-        </div>
-    </div>
+    <app-image-part [urlPage]="urlPage"></app-image-part>
     <div id="content" class="desktop">
     <p class="subtitle">Introduction</p>
     <p>Depuis quelques temps maintenant, je voulais faire un projet perso sur l'une de mes passions, la géomatique. 

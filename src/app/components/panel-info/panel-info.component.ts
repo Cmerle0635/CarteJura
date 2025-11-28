@@ -1,12 +1,11 @@
 import { Component, Input, AfterContentInit } from '@angular/core';
 import { SetLayerService } from '../../services/set-layer.service';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { InfoLayer } from '../../interfaces/info-layer';
 import { NgFor, NgStyle, NgIf } from '@angular/common';
 import { LegendInterface } from '../../interfaces/legend';
 import { SVG } from '@svgdotjs/svg.js';
-import { cp } from 'fs';
 import { SetLegendService } from '../../services/set-legend.service';
 @Component({
   selector: 'app-panel-info',
@@ -28,24 +27,20 @@ export class PanelInfoComponent implements AfterContentInit {
   constructor(private LayerService: SetLayerService, private LegendService: SetLegendService){};
 
   ngAfterContentInit(){
-    const self = this;
     let TrueIndex = (this.info?? 1);
     TrueIndex -= 1;
     let data = this.LayerService.getLayerNames();
     this.selected.setValue(TrueIndex.toString());
     this.FieldForFilter = data;  
-    setTimeout(function(){
-      self.data = self.LegendService.getLegend(TrueIndex.toString());
-      self.setLegend();
-    }, 500);
+    this.data = this.LegendService.getLegend(TrueIndex.toString());
+    this.setLegend();
   }
 
   getLayerSelected(evt: any){
-    const self = this;
     this.LayerService.changeLayers(evt);
-    setTimeout(function(){
-      self.data = self.LegendService.getLegend(evt);
-      self.setLegend();
+    setTimeout(() =>{
+      this.data = this.LegendService.getLegend(evt);
+      this.setLegend();
     }, 500);
   }
 

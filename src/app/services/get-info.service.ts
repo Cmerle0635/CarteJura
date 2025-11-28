@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { firstValueFrom, map, Observable } from 'rxjs';
 import { RoutesInfoInterface } from '../interfaces/routes';
 import { SafeAssetService } from './safe-asset.service';
+import { ChartBuilderService } from './chart-builder.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ import { SafeAssetService } from './safe-asset.service';
 export class GetInfoService {
   data: string[];
 
-  constructor(private http: HttpClient, private AssetService: SafeAssetService) { }
+  constructor(private http: HttpClient, private AssetService: SafeAssetService, private ChartBuilder: ChartBuilderService) { }
 
   jsonUrl = 'assets/data/Routes.geojson';
   csvUrl = 'assets/data/StatRouteTableau.csv'
@@ -28,6 +29,11 @@ export class GetInfoService {
       return value
     })
     let returnData = this.getFullInformationRoute(data);
+    let MapForPie = new Map();
+    for (let i = 0; i < returnData.key.length; i++){
+      MapForPie.set(returnData.key[i], returnData.value[i]);
+    }
+    this.ChartBuilder.setChart("pie", MapForPie, "Nombre de km de routes selonleur Vitesse Max")
     this.RouteData = returnData;
     return returnData;
 }
@@ -56,11 +62,6 @@ export class GetInfoService {
       });
       return obj;
     });
-  }
-
-
-  public returnData(): RoutesInfoInterface{
-    return this.RouteData;
   }
 
   public getFullInformationRoute(data: string): RoutesInfoInterface{
